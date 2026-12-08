@@ -1,0 +1,162 @@
+================================================================================
+OOWIA 2025 INDIA ORDER DATASET - RAW AUDIT SUMMARY
+================================================================================
+Source file: D:\Projects\ecommerce-rto-intelligence\data\raw\oowia_2025_orders.csv
+
+1. DATASET DIMENSIONS & SCHEMA
+Total row count: 1,000,000
+Total columns: 36
+Column names:
+   1. ORDER DATE
+   2. INVOICE NUMBER
+   3. ORDER NUMBER
+   4. DOIPE CRM CODE
+   5. DESIGN NUMBER
+   6. PROCESS TYPE
+   7. WIDTH
+   8. HEIGHT
+   9. Qty
+  10. GENDER
+  11. DOIPE PRODUCT SKU
+  12. COLOUR
+  13. SIZE
+  14. MOCKUP URL
+  15. DESCRIPTION
+  16. REMARK
+  17. CUSTOMER NAME
+  18. CUSTOMER MOBILE
+  19. CUSTOMER ADDRESS
+  20. ORDER TYPE
+  21. ORDER VALUE
+  22. PIN
+  23. CITY
+  24. STATE
+  25. NECK LABEL
+  26. NECK LABEL DESIGN
+  27. HANG TAG
+  28. HANG TAG DESIGN
+  29. PACKAGING
+  30. PACKAGING DESIGN
+  31. COURIER PARTNER
+  32. AWB #
+  33. PRODUCTION COST (Inc. GST)
+  34. DELIVERY STATUS
+  35. Last Track Info
+  36. Last Location
+
+2. ORDER NUMBER UNIQUENESS (GRAIN CHECK)
+Total rows: 1,000,000
+Unique ORDER NUMBER count: 636,120
+Extra rows beyond unique ORDER NUMBERs: 363,880
+Distinct ORDER NUMBERs appearing >1 time: 159,397
+
+3. VALUE COUNTS: DELIVERY STATUS
+  - 'Delivered': 331,471 (33.15%)
+  - 'In Production': 220,239 (22.02%)
+  - 'Despatched': 119,214 (11.92%)
+  - 'In Transition': 100,583 (10.06%)
+  - 'Reached Location': 79,585 (7.96%)
+  - 'Ready For Despatch': 79,562 (7.96%)
+  - 'RTO': 29,811 (2.98%)
+  - 'RTO In Transit': 19,878 (1.99%)
+  - 'RTO Delivered': 19,657 (1.97%)
+
+4. VALUE COUNTS: ORDER TYPE
+  - 'Prepaid': 751,817 (75.18%)
+  - 'COD': 248,183 (24.82%)
+
+5. STRICT DATE CHECK: ORDER DATE (%d-%m-%Y)
+Valid dates: 1,000,000 (100.0000%)
+Invalid dates: 0 (0.0000%)
+
+6. MULTI-LINE ORDER EXAMPLES (5 ORDERS WITH SAME ORDER NUMBER APPEARING MULTIPLE TIMES)
+
+Example 1: ORDER NUMBER = 'ORD-2025-000465' (rows = 15)
+   ORDER NUMBER ORDER VALUE PRODUCTION COST (Inc. GST) Qty            DOIPE PRODUCT SKU DELIVERY STATUS ORDER TYPE ORDER DATE
+ORD-2025-000465     1199.84                     473.97   1   DOIPE-HOO-Mal-OLI-3XL-1015             RTO        COD 25-11-2025
+ORD-2025-000465      928.89                     383.52   1   DOIPE-KUR-Fem-PIN-XXL-1010   In Production        COD 25-11-2025
+ORD-2025-000465      708.12                     353.53   1     DOIPE-KID-Kid-BLU-8-1004       Delivered        COD 25-11-2025
+ORD-2025-000465      985.01                     418.57   1    DOIPE-POS-Hom-GRE-A2-1011   In Production        COD 25-11-2025
+ORD-2025-000465      517.66                     355.63   1   DOIPE-TSH-Mal-BEI-XXL-1018   In Production        COD 25-11-2025
+ORD-2025-000465     1088.65                     497.39   1     DOIPE-KUR-Fem-WHI-S-1003   In Transition        COD 25-11-2025
+ORD-2025-000465      903.37                     449.55   1    DOIPE-KID-Kid-BEI-10-1001             RTO        COD 25-11-2025
+ORD-2025-000465     1470.79                     896.83   1    DOIPE-POS-Hom-NAV-A2-1015   In Production        COD 25-11-2025
+ORD-2025-000465      976.35                     419.52   1     DOIPE-KUR-Mal-MAR-M-1006       Delivered        COD 25-11-2025
+ORD-2025-000465     1628.56                    1038.12   2 DOIPE-CUS-Hom-BLU-20X20-1014       Delivered        COD 25-11-2025
+ORD-2025-000465     1418.59                     592.87   1  DOIPE-BED-Hom-NAV-KING-1018   In Transition        COD 25-11-2025
+ORD-2025-000465     1480.15                     809.63   1     DOIPE-HOO-Fem-MAR-S-1011   In Production        COD 25-11-2025
+ORD-2025-000465      858.69                     525.73   1     DOIPE-KID-Kid-BLA-4-1015   In Production        COD 25-11-2025
+ORD-2025-000465     1077.11                     734.77   1   DOIPE-POL-Mal-GRE-XXL-1007      Despatched        COD 25-11-2025
+ORD-2025-000465      1340.6                     691.86   1     DOIPE-HOO-Mal-BLU-M-1010       Delivered        COD 25-11-2025
+
+Example 2: ORDER NUMBER = 'ORD-2025-000771' (rows = 15)
+   ORDER NUMBER ORDER VALUE PRODUCTION COST (Inc. GST) Qty             DOIPE PRODUCT SKU    DELIVERY STATUS ORDER TYPE ORDER DATE
+ORD-2025-000771      819.65                     466.01   1    DOIPE-TSH-Fem-WHI-XXL-1005         Despatched    Prepaid 14-02-2025
+ORD-2025-000771      826.52                     439.72   1    DOIPE-TSH-Fem-NAV-3XL-1018         Despatched    Prepaid 14-02-2025
+ORD-2025-000771     1147.61                     602.32   1      DOIPE-POL-Fem-RED-L-1002      In Transition    Prepaid 14-02-2025
+ORD-2025-000771      694.99                     396.96   1 DOIPE-TOT-Hom-PIN-ONESIZ-1018      In Transition    Prepaid 14-02-2025
+ORD-2025-000771     1033.09                     439.71   1     DOIPE-POS-Hom-WHI-A4-1006          Delivered    Prepaid 14-02-2025
+ORD-2025-000771     1589.59                     634.87   1 DOIPE-BED-Hom-PIN-DOUBLE-1009         Despatched    Prepaid 14-02-2025
+ORD-2025-000771     1328.54                     616.27   1     DOIPE-KUR-Fem-GRE-XL-1014   Reached Location    Prepaid 14-02-2025
+ORD-2025-000771     1014.09                     329.15   1 DOIPE-BED-Hom-BLU-SINGLE-1001      In Production    Prepaid 14-02-2025
+ORD-2025-000771     1393.57                     687.39   1      DOIPE-SWE-Mal-OLI-L-1015 Ready For Despatch    Prepaid 14-02-2025
+ORD-2025-000771     1246.65                     448.55   1      DOIPE-HOO-Fem-OLI-M-1010      In Transition    Prepaid 14-02-2025
+ORD-2025-000771      678.15                     442.37   1     DOIPE-KUR-Fem-RED-XL-1008      In Production    Prepaid 14-02-2025
+ORD-2025-000771      674.39                     360.82   1     DOIPE-POL-Fem-PIN-XL-1007      In Production    Prepaid 14-02-2025
+ORD-2025-000771      467.84                      324.0   1     DOIPE-TSH-Fem-GRE-XL-1014      In Transition    Prepaid 14-02-2025
+ORD-2025-000771      908.85                      571.3   1      DOIPE-KID-Kid-OLI-4-1004          Delivered    Prepaid 14-02-2025
+ORD-2025-000771      1455.5                     855.27   1     DOIPE-KID-Kid-BEI-10-1008         Despatched    Prepaid 14-02-2025
+
+Example 3: ORDER NUMBER = 'ORD-2025-002388' (rows = 15)
+   ORDER NUMBER ORDER VALUE PRODUCTION COST (Inc. GST) Qty            DOIPE PRODUCT SKU    DELIVERY STATUS ORDER TYPE ORDER DATE
+ORD-2025-002388      896.37                     503.97   1 DOIPE-CUS-Hom-MAR-20X20-1001          Delivered        COD 31-12-2025
+ORD-2025-002388       703.5                     487.82   1     DOIPE-KID-Kid-BLU-8-1010      In Production        COD 31-12-2025
+ORD-2025-002388     1472.76                      477.8   1  DOIPE-BED-Hom-OLI-KING-1001         Despatched        COD 31-12-2025
+ORD-2025-002388      993.18                     452.81   1    DOIPE-KUR-Fem-PIN-XL-1019 Ready For Despatch        COD 31-12-2025
+ORD-2025-002388      603.17                     389.04   1     DOIPE-TSH-Fem-NAV-M-1005         Despatched        COD 31-12-2025
+ORD-2025-002388       931.1                      525.5   1 DOIPE-CUS-Hom-NAV-16X16-1010      In Production        COD 31-12-2025
+ORD-2025-002388     1169.15                     757.71   1   DOIPE-POL-Mal-PIN-XXL-1017          Delivered        COD 31-12-2025
+ORD-2025-002388     1087.96                     481.62   1     DOIPE-HOO-Fem-NAV-M-1012      In Production        COD 31-12-2025
+ORD-2025-002388      892.75                     294.89   1     DOIPE-HOO-Mal-NAV-L-1002      RTO Delivered        COD 31-12-2025
+ORD-2025-002388      945.22                     479.54   1    DOIPE-POS-Hom-NAV-A3-1017          Delivered        COD 31-12-2025
+ORD-2025-002388      630.66                     547.59   1  DOIPE-MUG-Hom-BEI-11OZ-1004          Delivered        COD 31-12-2025
+ORD-2025-002388     5741.18                     2384.5   6    DOIPE-SWE-Mal-MAR-XL-1009      In Transition        COD 31-12-2025
+ORD-2025-002388      930.45                     401.41   1    DOIPE-POL-Mal-RED-XL-1004      In Transition        COD 31-12-2025
+ORD-2025-002388      623.99                     414.88   1    DOIPE-POS-Hom-GRE-A3-1007      In Transition        COD 31-12-2025
+ORD-2025-002388      901.72                     440.31   1     DOIPE-TSH-Mal-BLA-L-1002      In Transition        COD 31-12-2025
+
+Example 4: ORDER NUMBER = 'ORD-2025-002566' (rows = 15)
+   ORDER NUMBER ORDER VALUE PRODUCTION COST (Inc. GST) Qty           DOIPE PRODUCT SKU    DELIVERY STATUS ORDER TYPE ORDER DATE
+ORD-2025-002566      450.83                     383.22   1 DOIPE-MUG-Hom-BEI-11OZ-1013          Delivered    Prepaid 27-12-2025
+ORD-2025-002566      935.28                     807.41   1 DOIPE-MUG-Hom-BLU-15OZ-1002          Delivered    Prepaid 27-12-2025
+ORD-2025-002566     1256.73                     728.38   1    DOIPE-KUR-Mal-RED-L-1002          Delivered    Prepaid 27-12-2025
+ORD-2025-002566      773.28                     428.34   1    DOIPE-KID-Kid-OLI-6-1001          Delivered    Prepaid 27-12-2025
+ORD-2025-002566     1186.02                     723.97   1   DOIPE-KID-Kid-WHI-12-1017      In Transition    Prepaid 27-12-2025
+ORD-2025-002566     1185.27                     547.09   1    DOIPE-HOO-Mal-GRE-L-1007         Despatched    Prepaid 27-12-2025
+ORD-2025-002566       839.0                     431.07   1    DOIPE-SWE-Mal-OLI-L-1016          Delivered    Prepaid 27-12-2025
+ORD-2025-002566     1238.44                      770.0   1   DOIPE-KUR-Fem-BEI-XL-1017 Ready For Despatch    Prepaid 27-12-2025
+ORD-2025-002566      839.45                     441.67   1   DOIPE-TSH-Mal-BEI-XL-1003      In Production    Prepaid 27-12-2025
+ORD-2025-002566      981.56                     385.24   1   DOIPE-KUR-Mal-BLU-XL-1020 Ready For Despatch    Prepaid 27-12-2025
+ORD-2025-002566     1573.69                      798.8   1   DOIPE-HOO-Fem-PIN-XL-1010      In Production    Prepaid 27-12-2025
+ORD-2025-002566     1340.75                     592.61   1  DOIPE-HOO-Fem-BEI-XXL-1017          Delivered    Prepaid 27-12-2025
+ORD-2025-002566     1286.55                      657.9   1   DOIPE-POS-Hom-BLA-A2-1008     RTO In Transit    Prepaid 27-12-2025
+ORD-2025-002566      1444.0                     725.89   1    DOIPE-HOO-Fem-BLU-S-1019         Despatched    Prepaid 27-12-2025
+ORD-2025-002566       736.6                     476.35   1    DOIPE-KID-Kid-MAR-8-1003      In Transition    Prepaid 27-12-2025
+
+Example 5: ORDER NUMBER = 'ORD-2025-002783' (rows = 15)
+   ORDER NUMBER ORDER VALUE PRODUCTION COST (Inc. GST) Qty             DOIPE PRODUCT SKU    DELIVERY STATUS ORDER TYPE ORDER DATE
+ORD-2025-002783     1513.86                     661.96   1     DOIPE-HOO-Fem-RED-XL-1010          Delivered    Prepaid 15-11-2025
+ORD-2025-002783      1054.5                     468.38   1      DOIPE-KID-Kid-BLA-6-1014      In Production    Prepaid 15-11-2025
+ORD-2025-002783      703.48                     534.78   1      DOIPE-KID-Kid-GRE-8-1018         Despatched    Prepaid 15-11-2025
+ORD-2025-002783      919.05                     711.87   1 DOIPE-TOT-Hom-BLU-ONESIZ-1020          Delivered    Prepaid 15-11-2025
+ORD-2025-002783      799.23                     402.29   1      DOIPE-SWE-Mal-WHI-L-1010         Despatched    Prepaid 15-11-2025
+ORD-2025-002783      757.12                     472.45   1      DOIPE-TSH-Fem-BLU-S-1008 Ready For Despatch    Prepaid 15-11-2025
+ORD-2025-002783       946.4                     431.85   1      DOIPE-POL-Fem-OLI-S-1004         Despatched    Prepaid 15-11-2025
+ORD-2025-002783      747.34                      527.3   1   DOIPE-MUG-Hom-GRE-11OZ-1009      In Transition    Prepaid 15-11-2025
+ORD-2025-002783      899.81                     514.27   1     DOIPE-POS-Hom-WHI-A2-1001          Delivered    Prepaid 15-11-2025
+ORD-2025-002783      1431.5                     572.66   1 DOIPE-BED-Hom-RED-SINGLE-1003          Delivered    Prepaid 15-11-2025
+ORD-2025-002783     1033.48                     694.96   1  DOIPE-CUS-Hom-RED-20X20-1017   Reached Location    Prepaid 15-11-2025
+ORD-2025-002783      884.93                     440.06   1     DOIPE-KID-Kid-BEI-12-1002          Delivered    Prepaid 15-11-2025
+ORD-2025-002783      1000.9                     507.32   1      DOIPE-KID-Kid-BEI-8-1002         Despatched    Prepaid 15-11-2025
+ORD-2025-002783     1026.87                     442.08   1 DOIPE-BED-Hom-OLI-DOUBLE-1017          Delivered    Prepaid 15-11-2025
+ORD-2025-002783      822.22                     719.81   1      DOIPE-KID-Kid-NAV-6-1004      In Transition    Prepaid 15-11-2025

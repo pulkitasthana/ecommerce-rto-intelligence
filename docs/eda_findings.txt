@@ -1,0 +1,142 @@
+================================================================================
+OOWIA 2025 INDIA ORDER ANALYTICS - EXPLORATORY DATA ANALYSIS (STEP 3)
+================================================================================
+
+1. SQL (DuckDB) vs. PYTHON (Pandas/Parquet) RECONCILIATION
+                     metric   duckdb_sql  python_parquet  diff
+              Unique Orders 6.361200e+05    6.361200e+05   0.0
+           Delivered Orders 1.681830e+05    1.681830e+05   0.0
+                 RTO Orders 6.522900e+04    6.522900e+04   0.0
+          Unresolved Orders 4.027080e+05    4.027080e+05   0.0
+      Terminal RTO Rate (%) 2.794586e+01    2.794586e+01   0.0
+    Total Order Value (INR) 1.041714e+09    1.041714e+09   0.0
+Total Production Cost (INR) 5.648079e+08    5.648079e+08   0.0
+   Contribution Proxy (INR) 4.769065e+08    4.769065e+08   0.0
+
+2. GRAIN NOTE: LINE-LEVEL vs. ORDER-LEVEL TERMINAL RTO RATE
+ total_lines  delivered_lines  rto_lines  unresolved_lines  line_terminal_rto_pct
+     1000000           331471      69346            599183                17.3012
+Note: Line-item Terminal RTO Rate is 17.30%, whereas Order-level Terminal RTO Rate is 27.95%.
+Because multi-line orders (159,397 orders) carry independent line statuses and any order with
+at least one RTO line is classified as RTO in fact_order, multi-line orders amplify order-level RTO.
+
+3. PAYMENT MODE: PREPAID vs. COD
+order_type  total_orders  delivered_orders  rto_orders  unresolved_orders  terminal_rto_rate_pct
+       COD        158353             42087       16133             100133                  27.71
+   Prepaid        477767            126096       49096             302575                  28.02
+
+4. MONTHLY TREND (ORDER VOLUME, TERMINAL RTO RATE, CONTRIBUTION PROXY)
+year_month  total_orders  delivered_orders  rto_orders  unresolved_orders  terminal_orders  terminal_rto_rate_pct  mom_rto_pp_change  total_order_value  total_production_cost  total_contribution_proxy  delivered_contribution_proxy  rto_contribution_exposure  share_of_annual_rto_pct
+   2025-01         53725             14151        5511              34063            19662                  28.03                NaN        88404719.77            47930184.16               40474535.61                    7267613.93                 7212117.10                     8.45
+   2025-02         48633             12886        4991              30756            17877                  27.92              -0.11        79673153.19            43240191.04               36432962.15                    6533535.97                 6382888.14                     7.65
+   2025-03         54222             14364        5526              34332            19890                  27.78              -0.14        88809287.28            48169648.01               40639639.27                    7421591.94                 6942620.08                     8.47
+   2025-04         52470             13844        5397              33229            19241                  28.05               0.27        86141597.23            46720189.22               39421408.01                    7045132.90                 6897364.84                     8.27
+   2025-05         54490             14380        5604              34506            19984                  28.04              -0.01        89220863.44            48411558.52               40809304.92                    7353638.53                 7053710.47                     8.59
+   2025-06         52030             13822        5315              32893            19137                  27.77              -0.27        85154816.55            46167161.91               38987654.64                    7080357.14                 6745859.69                     8.15
+   2025-07         54053             14309        5438              34306            19747                  27.54              -0.23        88191785.84            47836068.00               40355717.84                    7299146.95                 6770675.73                     8.34
+   2025-08         53963             14307        5501              34155            19808                  27.77               0.23        87916053.71            47633276.34               40282777.37                    7364152.50                 6843040.44                     8.43
+   2025-09         52135             13921        5266              32948            19187                  27.45              -0.32        85467085.74            46278354.42               39188731.32                    7154328.65                 6726062.11                     8.07
+   2025-10         54204             14244        5661              34299            19905                  28.44               0.99        88748252.30            48090552.61               40657699.69                    7316225.46                 7256148.09                     8.68
+   2025-11         52376             13823        5365              33188            19188                  27.96              -0.48        85822125.77            46548380.92               39273744.85                    7163099.06                 6606152.01                     8.22
+   2025-12         53819             14132        5654              34033            19786                  28.58               0.62        88164646.73            47782350.10               40382296.63                    7322625.01                 7145266.45                     8.67
+
+5. COURIER PARTNER PERFORMANCE (LINE GRAIN, >= 1,000 TERMINAL LINES)
+ rto_rate_rank   courier_partner shipping_mode  total_lines  distinct_orders  terminal_lines  delivered_lines  rto_lines  unresolved_lines  terminal_rto_rate_pct  terminal_volume_share_pct  rto_order_value  rto_contribution_exposure
+             1     Delhivery Air           Air        22667            22197            9029             7421       1608             13638                  17.81                       2.26       1690978.58                  771408.66
+             2  BlueDart Surface       Surface       190279           164358           76310            63014      13296            113969                  17.42                      19.08      13850006.52                 6347119.09
+             3 Delhivery Surface       Surface       169956           148651           68084            56296      11788            101872                  17.31                      17.02      12248405.14                 5616721.60
+             4      BlueDart Air           Air       599999           429947          240586           198999      41587            359413                  17.29                      60.14      43381795.37                19803725.43
+             5              DTDC      Standard         2522             2516            1016              847        169              1506                  16.63                       0.25        176028.67                   76739.39
+             6        XpressBees      Standard         3451             3443            1376             1161        215              2075                  15.63                       0.34        207995.96                   96418.57
+             7         IndiaPost      Standard         9126             9053            3611             3051        560              5515                  15.51                       0.90        573984.95                  265845.14
+
+6. TOP 15 STATES BY RTO VOLUME & TERMINAL RTO RATE (>= 1,000 TERMINAL ORDERS)
+ rto_volume_rank  rto_rate_rank          state  total_orders  terminal_orders  delivered_orders  rto_orders  terminal_rto_rate_pct  share_of_rto_pct  rto_order_value  rto_contribution_exposure
+               1              7    MAHARASHTRA         76058            28228             20286        7942                  28.14             12.18      21635238.22                 9886770.99
+               2             22     TAMIL NADU         60640            22207             16159        6048                  27.23              9.27      16588327.05                 7590934.47
+               3              5      RAJASTHAN         45684            16641             11946        4695                  28.21              7.20      13056590.69                 5978255.57
+               4             11      KARNATAKA         45853            16697             12017        4680                  28.03              7.17      12810757.05                 5865633.22
+               5             14  UTTAR PRADESH         30383            11237              8092        3145                  27.99              4.82       8763833.11                 3995583.92
+               6              2 ANDHRA PRADESH         30107            10995              7854        3141                  28.57              4.82       8973531.51                 4123215.31
+               7              8    WEST BENGAL         30122            11130              8002        3128                  28.10              4.80       8690064.90                 3978074.41
+               8             20        HARYANA         30200            11241              8132        3109                  27.66              4.77       8704922.51                 3991824.43
+               9             12        GUJARAT         30170            11078              7973        3105                  28.03              4.76       8547918.48                 3932671.77
+              10              3          DELHI         30203            10942              7852        3090                  28.24              4.74       8765489.21                 4007336.29
+              11              4         KERALA         30140            10858              7792        3066                  28.24              4.70       8870419.51                 4045537.81
+              12             21 MADHYA PRADESH         30097            10980              7980        3000                  27.32              4.60       8522065.80                 3874890.68
+              13             15          ASSAM         15344             5679              4091        1588                  27.96              2.43       4283764.10                 1968802.27
+              14             13      JHARKHAND         15207             5605              4035        1570                  28.01              2.41       4503283.85                 2067441.46
+              15              1    UTTARAKHAND         15147             5486              3918        1568                  28.58              2.40       4368766.29                 1981220.82
+
+7. TOP 15 CITIES BY RTO VOLUME & TERMINAL RTO RATE (>= 1,000 TERMINAL ORDERS)
+ rto_volume_rank  rto_rate_rank          city             state  total_orders  terminal_orders  delivered_orders  rto_orders  terminal_rto_rate_pct  rto_order_value  rto_contribution_exposure
+               1              2        MUMBAI       MAHARASHTRA         30630            11358              8065        3293                  28.99       8937946.70                 4077822.86
+               2             12       KOLKATA       WEST BENGAL         30122            11130              8002        3128                  28.10       8690064.90                 3978074.41
+               3             15     BENGALURU         KARNATAKA         30701            11138              8014        3124                  28.05       8671397.65                 3968447.55
+               4              9     NEW DELHI             DELHI         30203            10942              7852        3090                  28.24       8765489.21                 4007336.29
+               5             33       CHENNAI        TAMIL NADU         30233            11137              8107        3030                  27.21       8289583.50                 3792177.42
+               6              1        JAIPUR         RAJASTHAN         15109             5552              3934        1618                  29.14       4426739.66                 2038278.99
+               7              8         NOIDA     UTTAR PRADESH         15322             5634              4041        1593                  28.27       4309875.90                 1968957.80
+               8             19      GUWAHATI             ASSAM         15344             5679              4091        1588                  27.96       4283764.10                 1968802.27
+               9              4 VISAKHAPATNAM    ANDHRA PRADESH         15164             5505              3926        1579                  28.68       4466564.52                 2053580.43
+              10             16        RANCHI         JHARKHAND         15207             5605              4035        1570                  28.01       4503283.85                 2067441.46
+              11             17          PUNE       MAHARASHTRA         15133             5601              4033        1568                  28.00       4031895.54                 1868222.38
+              11              5      DEHRADUN       UTTARAKHAND         15147             5486              3918        1568                  28.58       4368766.29                 1981220.82
+              13              6    VIJAYAWADA    ANDHRA PRADESH         14943             5490              3928        1562                  28.45       4506966.99                 2069634.88
+              13             31     PANCHKULA           HARYANA         15085             5671              4109        1562                  27.54       4383570.15                 2015035.43
+              15             10      SRINAGAR JAMMU AND KASHMIR         15213             5534              3973        1561                  28.21       4293625.16                 1970272.81
+
+8. PRODUCT CATEGORY RTO & CONTRIBUTION PROXY AT RTO (LINE GRAIN)
+ rto_exposure_rank product_category_code  total_lines  terminal_lines  delivered_lines  rto_lines  terminal_rto_rate_pct  total_contribution_proxy  rto_order_value  rto_production_cost  rto_contribution_proxy
+                 1                   KID       250212          100173            83092      17081                  17.05               91828151.54      15861402.37           9605627.56              6255774.81
+                 2                   HOO        99959           40087            33127       6960                  17.36               72924247.80       8959274.72           3903868.83              5055405.89
+                 3                   SWE       100207           40164            33245       6919                  17.23               61859830.62       8188222.00           3927161.74              4261060.26
+                 4                   KUR        99592           40090            33211       6879                  17.16               56067168.66       7756436.19           3886924.82              3869511.37
+                 5                   POL        99798           40205            33314       6891                  17.14               47197326.84       7241902.51           3946697.36              3295205.15
+                 6                   BED        49792           19930            16474       3456                  17.34               44753064.72       5068160.94           1958686.40              3109474.54
+                 7                   TSH       100059           39987            32954       7033                  17.59               34065291.25       6340330.15           3968685.44              2371644.71
+                 8                   POS        50075           20045            16526       3519                  17.56               22606420.87       3638556.65           2034279.62              1604277.03
+                 9                   CUS        49996           20051            16568       3483                  17.37               19795973.19       3350349.18           1965438.93              1384910.25
+                10                   TOT        49920           19881            16358       3523                  17.72               14179678.57       3009768.99           2011265.58               998503.41
+                11                   MUG        50390           20204            16602       3602                  17.83               11629318.24       2839402.09           2009356.55               830045.54
+
+9. PROCESS TYPE RTO & CONTRIBUTION PROXY AT RTO (LINE GRAIN)
+ rto_exposure_rank             process_type  total_lines  terminal_lines  delivered_lines  rto_lines  terminal_rto_rate_pct  total_contribution_proxy  rto_order_value  rto_production_cost  rto_contribution_proxy
+                 1                DTG LIGHT       299908          120481            99662      20819                  17.28              151471388.52      21295968.44          10880058.21             10415910.23
+                 2                 DTG DARK       219855           88026            72954      15072                  17.12              118215346.80      16390059.48           8260831.29              8129228.19
+                 3                    Solid       149781           60001            49545      10456                  17.43               49862147.90       7881650.92           4384047.03              3497603.89
+                 4    All Over Print COTTON        80493           32226            26572       5654                  17.54               38801029.93       7057693.50           4359529.65              2698163.85
+                 5               Embroidery        50222           20120            16625       3495                  17.37               35090249.58       5594261.27           3115527.92              2478733.35
+                 6                    Blank       100299           40144            33046       7098                  17.68               30076163.72       4994681.85           2825551.38              2169130.47
+                 7 All Over Print POLYESTER        59674           23854            19812       4042                  16.94               28166153.65       5335034.18           3420701.90              1914332.28
+                 8   Glow In The Dark GREEN        19856            7958             6603       1355                  17.03               12806123.66       1849413.66            971918.85               877494.81
+                 9    Glow In The Dark BLUE        19912            8007             6652       1355                  16.92               12417868.54       1855042.49            999826.60               855215.89
+
+10. TOP 20 HIGH-RISK SEGMENTS (ORDER TYPE x COURIER x STATE, >= 500 TERMINAL LINES)
+ exposure_rank order_type   courier_partner          state  total_lines  terminal_lines  rto_lines  terminal_rto_rate_pct  rto_order_value  rto_production_cost  rto_contribution_exposure
+             1    Prepaid      BlueDart Air    MAHARASHTRA        53844           21799       3873                  17.77       3987889.00           2168569.26                 1819319.74
+             2    Prepaid      BlueDart Air     TAMIL NADU        43083           17414       2890                  16.60       2973485.74           1622373.75                 1351111.99
+             3    Prepaid      BlueDart Air      KARNATAKA        32266           12895       2226                  17.26       2345830.92           1270524.59                 1075306.33
+             4    Prepaid      BlueDart Air      RAJASTHAN        32110           12711       2211                  17.39       2298508.68           1251417.90                 1047090.78
+             5    Prepaid      BlueDart Air          DELHI        21803            8693       1543                  17.75       1606957.20            869755.28                  737201.92
+             6    Prepaid      BlueDart Air    WEST BENGAL        21710            8731       1514                  17.34       1597265.12            865564.42                  731700.70
+             7    Prepaid      BlueDart Air ANDHRA PRADESH        21449            8521       1491                  17.50       1588687.30            860097.08                  728590.22
+             8    Prepaid      BlueDart Air  UTTAR PRADESH        21765            8678       1493                  17.20       1564725.32            851690.96                  713034.36
+             9    Prepaid      BlueDart Air        GUJARAT        21305            8409       1480                  17.60       1541618.40            835849.88                  705768.52
+            10    Prepaid      BlueDart Air        HARYANA        21412            8572       1480                  17.27       1542191.08            836834.40                  705356.68
+            11    Prepaid      BlueDart Air         KERALA        21595            8609       1449                  16.83       1509048.84            821550.66                  687498.18
+            12    Prepaid      BlueDart Air MADHYA PRADESH        21304            8525       1426                  16.73       1468900.81            803158.50                  665742.31
+            13    Prepaid  BlueDart Surface    MAHARASHTRA        17180            7041       1241                  17.63       1337511.87            720881.10                  616630.77
+            14    Prepaid Delhivery Surface    MAHARASHTRA        15292            6159       1138                  18.48       1227675.82            661091.42                  566584.40
+            15        COD      BlueDart Air    MAHARASHTRA        17561            7044       1190                  16.89       1219603.47            669244.44                  550359.03
+            16        COD      BlueDart Air     TAMIL NADU        14127            5674        956                  16.85       1011364.65            549448.39                  461916.26
+            17    Prepaid  BlueDart Surface     TAMIL NADU        13613            5477        969                  17.69        993266.27            534710.24                  458556.03
+            18    Prepaid      BlueDart Air          ASSAM        10998            4475        791                  17.68        861926.29            465043.72                  396882.57
+            19    Prepaid Delhivery Surface     TAMIL NADU        11897            4808        832                  17.30        846063.97            456666.58                  389397.39
+            20    Prepaid      BlueDart Air      JHARKHAND        10834            4367        764                  17.49        823076.50            442090.64                  380985.86
+
+11. GENERATED CHARTS
+  - docs/charts/01_monthly_order_rto_trend.png
+  - docs/charts/02_courier_rto_vs_volume.png
+  - docs/charts/03_top_states_rto_exposure.png
+  - docs/charts/04_prepaid_vs_cod_rto.png
